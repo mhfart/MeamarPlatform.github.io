@@ -1,0 +1,70 @@
+/* خلفية القسم الأول (الهيرو) */
+/* خلفية القسم الأول (الهيرو) */
+.hero-section {
+  height: 100vh; /* ارتفاع كامل الشاشة */
+  background-image: url("assets/images/construction-bg.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  /* background-attachment: fixed; ← احذفها أو علّقها */
+}
+
+/* الخط الزمني */
+.timeline {
+  position: relative;
+  margin: 20px 0;
+  padding: 0;
+}
+
+.timeline-item {
+  background: #f8f9fa;
+  border-left: 4px solid #0d6efd;
+  margin: 20px 0;
+  padding: 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.timeline-item:hover {
+  transform: scale(1.02);
+  background: #e9ecef;
+}
+
+.timeline-item.completed {
+  border-left: 4px solid green;
+  background: #d4edda;
+  color: #155724;
+}
+
+/* خلفية الصفحة الأساسية */
+body {
+  background-color: #fff; /* الخلفية بيضاء لباقي الصفحة */
+  direction: rtl; /* يجعل كل الصفحة RTL */
+  text-align: right; /* يضبط النصوص لليمين */
+}
+
+/* نموذج */
+.form-wrapper {
+  max-width: 900px;
+  margin: 60px auto;
+  background-color: rgba(255, 255, 255, 0.85);
+  border-radius: 10px;
+  padding: 30px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+}
+
+/* الشعار */
+.logo-side {
+  max-width: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-box {
+  background-color: rgba(255, 255, 255, 0.521); /* أبيض شبه شفاف */
+  color: #000; /* النص أسود */
+  padding: 20px;
+  border-radius: 10px;
+}

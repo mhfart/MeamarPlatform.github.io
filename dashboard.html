@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>لوحة تحكم الشركة</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Bootstrap + Font Awesome -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      background-image: url('assets/images/construction-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      direction: rtl;
+      text-align: right;
+    }
+    .dashboard-wrapper {
+      max-width: 1000px;
+      margin: 80px auto;
+      background-color: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+    .delete-btn {
+      color: red;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .delete-btn:hover {
+      transform: scale(1.2);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="dashboard-wrapper">
+    <h3 class="text-center mb-4">📋 لوحة تحكم الشركة</h3>
+    <p class="text-center">يمكنك هنا عرض الطلبات المقدمة وتحديث حالتها أو حذفها.</p>
+
+    <table class="table table-bordered text-center">
+      <thead class="table-dark">
+        <tr>
+          <th>اسم صاحب المنزل</th>
+          <th>رقم الهوية</th>
+          <th>المدينة</th>
+          <th>نوع الضرر</th>
+          <th>الوصف</th>
+          <th>الحالة</th>
+          <th>تعديل</th>
+          <th>حذف</th>
+        </tr>
+      </thead>
+      <tbody id="requestsTable">
+        <!-- الطلبات تظهر هنا -->
+      </tbody>
+    </table>
+
+    <div class="text-center mt-3">
+      <a href="index.html" class="btn btn-secondary">🔙 عودة للرئيسية</a>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+    $(document).ready(function(){
+      // جلب الطلبات من LocalStorage
+      let requests = JSON.parse(localStorage.getItem("requests")) || [];
+
+      function renderTable(){
+        let table = "";
+        requests.forEach((req, index) => {
+          table += `
+            <tr>
+              <td>${req.name}</td>
+              <td>${req.idNumber}</td>
+              <td>${req.city}</td>
+              <td>${req.damageType}</td>
+              <td>${req.description}</td>
+              <td>${req.status}</td>
+              <td>
+                <select class="form-select" onchange="updateStatus(${index}, this.value)">
+                  <option ${req.status=="استلام الطلب"?"selected":""}>استلام الطلب</option>
+                  <option ${req.status=="مراجعة الطلب"?"selected":""}>مراجعة الطلب</option>
+                  <option ${req.status=="تقدير الأضرار"?"selected":""}>تقدير الأضرار</option>
+                  <option ${req.status=="قيد التنفيذ"?"selected":""}>قيد التنفيذ</option>
+                  <option ${req.status=="تم الإنجاز"?"selected":""}>تم الإنجاز</option>
+                </select>
+              </td>
+              <td>
+                <i class="fa-solid fa-trash delete-btn" onclick="deleteRequest(${index})"></i>
+              </td>
+            </tr>
+          `;
+        });
+        $("#requestsTable").html(table);
+      }
+
+      // تحديث الحالة
+      window.updateStatus = function(index, newStatus){
+        requests[index].status = newStatus;
+        localStorage.setItem("requests", JSON.stringify(requests));
+        renderTable();
+      }
+
+      // حذف الطلب
+      window.deleteRequest = function(index){
+        if(confirm("هل أنت متأكد من حذف هذا الطلب؟")){
+          requests.splice(index, 1); // حذف العنصر من المصفوفة
+          localStorage.setItem("requests", JSON.stringify(requests)); // تحديث التخزين
+          renderTable(); // إعادة عرض الجدول
+        }
+      }
+
+      // أول عرض للجدول
+      renderTable();
+    });
+  </script>
+
+</body>
+</html>

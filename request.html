@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>تقديم طلب إعادة إعمار</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Bootstrap + Font Awesome -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      background-image: url('assets/images/construction-bg.jpg'); /* نفس الخلفية */
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      direction: rtl;
+      text-align: right;
+    }
+    .request-wrapper {
+      max-width: 600px;
+      margin: 80px auto;
+      background-color: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="request-wrapper">
+    <h3 class="text-center mb-4">📝 تقديم طلب إعادة إعمار</h3>
+    <form id="requestForm">
+      <div class="mb-3">
+        <label class="form-label">اسم صاحب المنزل</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="fa-solid fa-user"></i></span>
+          <input type="text" id="name" class="form-control" required>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">رقم الهوية</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="fa-solid fa-id-card"></i></span>
+          <input type="text" id="idNumber" class="form-control" required>
+        </div>
+      </div>
+
+      <!-- قائمة المدن -->
+      <div class="mb-3">
+        <label class="form-label">المدينة</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="fa-solid fa-city"></i></span>
+          <select id="city" class="form-select" required>
+            <option value="">اختر المدينة</option>
+            <option>غزة</option>
+            <option>جباليا</option>
+            <option>بيت لاهيا</option>
+            <option>بيت حانون</option>
+            <option>خان يونس</option>
+            <option>رفح</option>
+            <option>دير البلح</option>
+            <option>النصيرات</option>
+            <option>البريج</option>
+            <option>المغازي</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- قائمة نوع الضرر -->
+      <div class="mb-3">
+        <label class="form-label">نوع الضرر</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="fa-solid fa-house-crack"></i></span>
+          <select id="damageType" class="form-select" required>
+            <option value="">اختر نوع الضرر</option>
+            <option>جزئي يصلح للسكن</option>
+            <option>جزئي بليغ</option>
+            <option>هدم كلي</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">الوصف</label>
+        <textarea id="description" class="form-control" rows="3"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100">إرسال الطلب</button>
+      <a href="index.html" class="btn btn-secondary w-100 mt-2">🔙 عودة للرئيسية</a>
+    </form>
+  </div>
+
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- JavaScript لحفظ الطلب -->
+  <script>
+    document.getElementById("requestForm").addEventListener("submit", function(e){
+      e.preventDefault(); // منع إعادة تحميل الصفحة
+
+      // جلب الطلبات القديمة أو إنشاء مصفوفة جديدة
+      let requests = JSON.parse(localStorage.getItem("requests")) || [];
+
+      // إنشاء الطلب الجديد من النموذج
+      let newRequest = {
+        name: document.getElementById("name").value,
+        idNumber: document.getElementById("idNumber").value,
+        city: document.getElementById("city").value,
+        damageType: document.getElementById("damageType").value,
+        description: document.getElementById("description").value,
+        status: "استلام الطلب"
+      };
+
+      // إضافة الطلب للمصفوفة
+      requests.push(newRequest);
+
+      // حفظ الطلبات في LocalStorage
+      localStorage.setItem("requests", JSON.stringify(requests));
+
+      // تنبيه المستخدم
+      alert("✅ تم إرسال الطلب بنجاح!");
+
+      // إعادة تعيين النموذج
+      document.getElementById("requestForm").reset();
+    });
+  </script>
+
+</body>
+</html>

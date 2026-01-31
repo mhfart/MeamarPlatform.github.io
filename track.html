@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>متابعة الطلب</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Bootstrap + Font Awesome -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      background-image: url('assets/images/construction-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      direction: rtl;
+      text-align: right;
+    }
+    .track-wrapper {
+      max-width: 600px;
+      margin: 80px auto;
+      background-color: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="track-wrapper">
+    <h3 class="text-center mb-4">🔎 متابعة حالة الطلب</h3>
+    <form id="trackForm">
+      <div class="mb-3">
+        <label class="form-label">أدخل رقم الهوية</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="fa-solid fa-id-card"></i></span>
+          <input type="text" id="searchId" class="form-control" placeholder="رقم الهوية" required>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary w-100">بحث</button>
+      <a href="index.html" class="btn btn-secondary w-100 mt-2">🔙 عودة للرئيسية</a>
+    </form>
+
+    <div id="result" class="mt-4 text-center"></div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- JavaScript للبحث -->
+  <script>
+    document.getElementById("trackForm").addEventListener("submit", function(e){
+      e.preventDefault();
+
+      let searchId = document.getElementById("searchId").value;
+      let requests = JSON.parse(localStorage.getItem("requests")) || [];
+      let found = requests.find(req => req.idNumber === searchId);
+
+      if(found){
+        document.getElementById("result").innerHTML = `
+          <h5>📋 تفاصيل الطلب</h5>
+          <p><strong>الاسم:</strong> ${found.name}</p>
+          <p><strong>المدينة:</strong> ${found.city}</p>
+          <p><strong>نوع الضرر:</strong> ${found.damageType}</p>
+          <p><strong>الوصف:</strong> ${found.description}</p>
+          <p><strong>الحالة الحالية:</strong> <span class="badge bg-success">${found.status}</span></p>
+        `;
+      } else {
+        document.getElementById("result").innerHTML = `
+          <p class="text-danger">❌ لا يوجد طلب مسجل بهذا الرقم</p>
+        `;
+      }
+    });
+  </script>
+
+</body>
+</html>
